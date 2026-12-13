@@ -2,6 +2,12 @@
 
 All notable changes to Agua de Florida are documented here.
 
+## [2.1.0] - 2026-12-13
+
+### Changed
+
+- Target Paper 26.3 (api-version '26.3').
+
 ## 2.0.0 - 2026-07-20
 
 The item is no longer a `WATER_BUCKET`, and the plugin no longer performs the
