@@ -580,3 +580,20 @@ emulation path — rather than leaving players without a functioning item.
 
 `CURRENT_STATE.md` must be updated twice — once per release — and must record the hard-break
 migration note so anyone fielding "my Agua stopped working" has the answer.
+
+## Release log — v2.1.0 (2026-12-13, Paper 26.3 security and CPU pass)
+
+- **Scope.** Retarget to Paper 26.3 (paper-api `26.3.build.273-stable`, `api-version: '26.3'`;
+  26.1.2 unsupported since 2026-07-26), fixes from the Codex Sol 5.6 / Daybreak Blue security
+  review (see this repo's commit log), and workflow actions pinned to commit SHAs.
+- **Gate 6.** `mvn clean verify` on Java 25.0.3: Tests run: 99, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS.
+- **Gate 7a/7b.** Full-roster `xpfarm-test-stack matrix up --from-local` on Paper 26.3
+  (protocol 777): 23/23 PRESENT, no plugin errors in the boot log. Idle and synthetic-load
+  JFR profiles via `tools/xpfarm-cpu-profile`; tick time 0.1 ms. No client join was performed.
+- **Gate 8b/9.** Main run `49170899027` completed/success; tag run
+  `49171448542` completed/success; assets are exactly one JAR plus `SHA256SUMS.txt`, no
+  `original-*`; `sha256sum --check`: `agua-de-florida-2.1.0.jar: OK`.
+- **Published as a prerelease on purpose.** Production reported Paper 26.2 on 2026-12-13, and a
+  26.3 `api-version` will not load there. The updater follows the latest *stable* release, so
+  production keeps the previous version until the operator moves the server to 26.3 and the
+  release is flipped with `gh release edit v2.1.0 --prerelease=false --latest`.
